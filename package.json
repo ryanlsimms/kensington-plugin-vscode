@@ -1,0 +1,44 @@
+{
+  "name": "kensington",
+  "publisher": "ryan-lee-simms",
+  "displayName": "Kensington",
+  "description": "CSS class name completions and validation for the Kensington JS template engine.",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onLanguage:javascript", "onLanguage:typescript"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "kensington.refreshCdnCache",
+        "title": "Kensington: Refresh CDN CSS Cache"
+      }
+    ],
+    "configuration": {
+      "title": "Kensington",
+      "properties": {
+        "kensington.ignoredClasses": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "CSS class names to exclude from the unknown class diagnostic."
+        },
+        "kensington.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight unknown CSS class names in Kensington templates."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
