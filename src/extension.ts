@@ -1,6 +1,8 @@
 import * as vscode from 'vscode';
 import { CdnCssCache } from './cdnCssCache';
 import { createCompletionProvider } from './completionProvider';
+import { createDefinitionProvider } from './definitionProvider';
+import { createReferenceProvider } from './referenceProvider';
 import { DiagnosticsProvider } from './diagnosticsProvider';
 import { invalidateLocalClassesCache } from './cssScanner';
 
@@ -18,6 +20,13 @@ export function activate(context: vscode.ExtensionContext): void {
             createCompletionProvider(cdnCache),
             "'", '"', ' '
         )
+    );
+
+    // Go-to-definition and Find All References
+    context.subscriptions.push(
+        vscode.languages.registerDefinitionProvider(JS_TS, createDefinitionProvider()),
+        vscode.languages.registerReferenceProvider(JS_TS, createReferenceProvider()),
+        vscode.languages.registerReferenceProvider(['css', 'scss', 'less'], createReferenceProvider())
     );
 
     // Code actions (quick fixes on diagnostics)

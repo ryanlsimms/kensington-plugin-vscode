@@ -8,7 +8,7 @@ import * as crypto from 'crypto';
 const CLASS_PATTERN = /\.[a-zA-Z_][\w-]*/g;
 const CDN_URL_PATTERN = /https?:\/\/\S+\.css(?:[?#][^\s"')]*)?/g;
 const SCAN_EXTENSIONS = 'html,htm,css,scss,less,js,ts,mjs,cjs';
-const SKIP_DIRS = '.git,.idea,node_modules,build,out,.gradle';
+const SKIP_DIRS = '.git,.idea,node_modules,build,out,.gradle,.cache';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1_000;
 
 export class CdnCssCache {

@@ -2,11 +2,15 @@
   "name": "kensington",
   "publisher": "ryan-lee-simms",
   "displayName": "Kensington",
-  "description": "CSS class name completions and validation for the Kensington JS template engine.",
+  "description": "CSS class name completions and validation for the Kensington JS template library.",
   "version": "0.0.1",
   "engines": { "vscode": "^1.85.0" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ryan-lee-simms/kensington-plugin-vscode"
+  },
   "categories": ["Other"],
-  "activationEvents": ["onLanguage:javascript", "onLanguage:typescript"],
+  "activationEvents": ["onLanguage:javascript", "onLanguage:typescript", "onLanguage:css", "onLanguage:scss", "onLanguage:less"],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
