@@ -19,8 +19,18 @@ export interface ClassToken {
  * Otherwise returns undefined.
  */
 export function getClassNameAtOffset(docText: string, docOffset: number): string | undefined {
-    for (const { text, offset } of allClassTokens(docText)) {
-        if (docOffset >= offset && docOffset <= offset + text.length) return text;
+    return getClassTokenAtOffset(docText, docOffset)?.text;
+}
+
+/**
+ * If `docOffset` falls inside a Kensington class token, returns the full token (with its
+ * absolute offset in the document). Callers that need to highlight the class range in the
+ * editor should use this instead of `getClassNameAtOffset`, so hyphens aren't split by
+ * VS Code's default word regex.
+ */
+export function getClassTokenAtOffset(docText: string, docOffset: number): ClassToken | undefined {
+    for (const token of allClassTokens(docText)) {
+        if (docOffset >= token.offset && docOffset <= token.offset + token.text.length) return token;
     }
     return undefined;
 }

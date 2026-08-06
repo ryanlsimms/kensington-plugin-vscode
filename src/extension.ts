@@ -24,7 +24,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
     // Go-to-definition and Find All References
     context.subscriptions.push(
-        vscode.languages.registerDefinitionProvider(JS_TS, createDefinitionProvider()),
+        vscode.languages.registerDefinitionProvider(JS_TS, createDefinitionProvider(cdnCache)),
         vscode.languages.registerReferenceProvider(JS_TS, createReferenceProvider()),
         vscode.languages.registerReferenceProvider(['css', 'scss', 'less'], createReferenceProvider())
     );

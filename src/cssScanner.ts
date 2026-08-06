@@ -61,6 +61,17 @@ export async function findClassDefinitionLocation(
     const sources = await scanWithSources();
     const uri = sources.get(className);
     if (!uri) return undefined;
+    return findClassDefinitionInFile(uri, className);
+}
+
+/**
+ * Finds `.$className` inside a specific CSS file and returns its Location. Used both
+ * for local project CSS and for external CSS files resolved via link references.
+ */
+export async function findClassDefinitionInFile(
+    uri: vscode.Uri,
+    className: string
+): Promise<vscode.Location | undefined> {
     try {
         const raw = Buffer.from(await vscode.workspace.fs.readFile(uri)).toString('utf8');
         const pattern = new RegExp(`\\.${escapeRegex(className)}(?![a-zA-Z0-9_-])`);
@@ -80,7 +91,7 @@ export function invalidateLocalClassesCache(): void {
 
 // Strip block comments and quoted strings to avoid false-positive class name
 // matches inside property values or string literals.
-function stripNoise(content: string): string {
+export function stripNoise(content: string): string {
     return content
         .replace(/\/\*.*?\*\//gs, '')
         .replace(/"[^"\\]*(?:\\.[^"\\]*)*"/g, '')

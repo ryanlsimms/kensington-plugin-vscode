@@ -3,7 +3,7 @@
   "publisher": "ryan-lee-simms",
   "displayName": "Kensington",
   "description": "CSS class name completions and validation for the Kensington JS template library.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": { "vscode": "^1.85.0" },
   "repository": {
     "type": "git",
